@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatAi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- Minimal SVG temporal - usa paleta verde -->
+                    <svg width="36" height="36" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="64" height="64" rx="12" fill="#A7F205" />
+                        <path d="M18 36 L28 20 L46 44 L36 44 L28 32 Z" fill="#0D0D0D" opacity="0.9" />
+                    </svg>
+                    <h1>ChatAi</h1>
+                </div>
+                <div class="status">
+                    <span id="status" class="status-connected">
+                        <i class="fas fa-circle"></i>
+                        En línea
+                    </span>
+                </div>
+                <div class="model-info" id="modelInfo" aria-live="polite">
+                    Modelo: Azure OpenAI — gpt-35-turbo
+                </div>
+                <div id="unlockBadge" class="unlock-badge hidden" title="Estado de sesión">
+                    🔓 Desbloqueado
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <main class="chat-container">
+            <!-- Sidebar eliminado visualmente. Mantengo elementos necesarios ocultos para no romper la lógica JS -->
+            <div id="hidden-ui" style="display:none;">
+                <button class="btn-new-chat" id="newChatBtn" aria-hidden="true">Nuevo Chat</button>
+                <div class="chat-history" id="chatHistory" aria-hidden="true"></div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <section class="chat-area">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Mensaje de bienvenida simple y limpio (sin sugerencias predefinidas) -->
+                    <div class="message welcome-message">
+                            <div class="message-avatar">
+                                <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M18 36 L28 20 L46 44 L36 44 L28 32 Z" fill="#0D0D0D" opacity="0.9" />
+                                </svg>
+                            </div>
+                        <div class="message-content">
+                            <h3>¡Hola! Soy ChatAi</h3>
+                            <p>Estoy listo para ayudarte. Escribe tu consulta y presiona enviar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Escribe tu mensaje aquí... (Enter = enviar, Shift+Enter = nueva línea)"
+                            rows="1"
+                        ></textarea>
+                        <button id="sendButton" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span class="hint">
+                            <i class="fas fa-info-circle"></i>
+                            Quirino Isaías Carrillo Zúñiga
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Procesando...</p>
+        </div>
+    </div>
+
+    <!-- Unlock Modal -->
+    <div id="unlockModal" class="unlock-modal">
+        <div class="unlock-card">
+            <h2>Acceso al Chat</h2>
+            <p>Introduce la contraseña para usar la interfaz.</p>
+            <input id="unlockInput" type="password" placeholder="Contraseña" />
+            <div class="unlock-actions">
+                <button id="unlockBtn" class="btn-new-chat">Desbloquear</button>
+            </div>
+            <p class="unlock-hint">Contraseña de prueba: <strong>123</strong></p>
+            <p id="unlockError" class="unlock-error" style="display:none;color:#b91c1c;margin-top:8px;">Contraseña incorrecta</p>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
